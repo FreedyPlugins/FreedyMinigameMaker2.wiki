@@ -7,7 +7,7 @@
 ---
 
 프리디 미니게임 메이커 2는 스크립트 형식의 미니게임 제작 플러그인입니다.  
-조건을 통해 명령을 실행하는 것이 기본 원리 입니다.  
+명령을 실행하는 것이 기본 원리 입니다.  
 
 ```diff
 on move 
@@ -109,8 +109,93 @@ print all data ( 이름 )
 * 위코드 실행했을 때 출력 매세지
 종원
 ```
+`리스트, 아이템, 인벤토리, 블럭`도 `all`, `game`, `player`를 사용할 수 있습니다. 
 
 ---
+
+## 리스트
+
+```
+add list ( 목록 | 값1 )
+set list ( 목록 | 0 | 값1 )
+get list ( 목록 | 0 )
+size list ( 목록 )
+remove list ( 목록 | 값1 )
+clear list ( 목록 )
+```
+
+---
+
+## 위치
+
+위치 이름이 `player` 키워드라면 플레이어의 위치로 합니다.
+
+```
+create location ( 스폰포인트 | world | 0 | 10 | 0 | 180 | 180 ) //월드, X, Y, Z, Yaw, Pitch
+add location ( 스폰포인트 | 0 | 10 | 0 )
+clone location ( player | 스폰포인트 )
+contains location ( player | pos1 | pos2 )
+exists location ( 스폰포인트 )
+posX location ( player )
+posY location ( player )
+posZ location ( player )
+posYaw location ( player )
+posPitch location ( player )
+remove location ( 스폰포인트 )
+equals location ( 스폰포인트 | player )
+```
+
+---
+
+## 아이템
+
+```
+set item ( 다야블럭 | code 57 )
+set name item ( 다야블럭 | "&a아름다운블럭" )
+set lore item ( 다야블럭 | 0 | "이 블럭은 아름답습니다." )
+add lore item ( 다야블럭 | "이 블럭은 아름답습니다." )
+exists item ( 다야블럭 )
+remove item ( 다야블럭 )
+```
+
+---
+
+## 인벤토리
+
+인벤토리 이름이 `player` 키워드라면 플레이어의 인벤토리로 합니다.
+
+```
+create inventory ( menu | 54 | "메뉴 타이틀!" )
+create inventory ( menu | HOPPER | "메뉴 타이틀!" )
+add inventory ( menu | 다야블럭 )
+set inventory ( menu | 0 | 다야블럭 )
+clone inventory ( menu | menu2 )
+size inventory ( menu )
+type inventory ( menu )
+exists inventory ( menu )
+remove inventory ( menu )
+clear inventory ( menu )
+equals inventory ( menu | player )
+open inventory ( menu )
+close inventory
+get item inventory ( menu | 0 | 메뉴아이템 )
+```
+---
+
+## 블럭
+
+블럭 데이타는 파일 데이타에는 없습니다.  
+게임 데이타와 플레이어 데이타에만 있습니다.
+
+```
+set block ( 스폰블럭 | 스폰포인트 )
+code block ( 스폰블럭 )
+type block ( 스폰블럭 )
+get location block ( 스폰블럭 | 블럭위치 )
+```
+
+---
+
 
 ## 조건문
 
