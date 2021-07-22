@@ -399,7 +399,7 @@ for ( set data ( i | 0 ) | data ( i ) < 10 | set data ( i | data ( i ) + 1 ) ) {
 ### Refs
 
     refs ( testGame | bundleName )  
-    //게임의 명령번들을 실행 중인 미니게임으로 실행합니다
+    //게임의 명령번들을 실행 중인 게임으로 실행합니다
 
 ### Async
 
