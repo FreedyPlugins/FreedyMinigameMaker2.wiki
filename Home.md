@@ -151,7 +151,7 @@ equals location ( 스폰포인트 | player )
 
 ```
 set item ( 다야블럭 | code 57 )
-set name item ( 다야블럭 | "&a아름다운블럭" )
+name set item ( 다야블럭 | "&a아름다운블럭" )
 set lore item ( 다야블럭 | 0 | "이 블럭은 아름답습니다." )
 add lore item ( 다야블럭 | "이 블럭은 아름답습니다." )
 exists item ( 다야블럭 )
