@@ -282,3 +282,144 @@ for ( set data ( i | 0 ) | data ( i ) < 10 | set data ( i | data ( i ) + 1 ) ) {
     print data ( i ) 번째 실행 중입니다
 } 
 ```
+
+---
+
+## 명령
+
+### Send message
+`aliases: [ send, sendmessage, message, msg, print, say, sendmsg ]`  
+
+    print Hello  //플레이어에게 매세지를 보낸다
+    game print Hello //게임에 참여해 있는 모든 플레이어에게 매세지를 보낸다
+    all print Hello  //서버에 참여해 있는 모든 플레이어에게 매세지를 보낸다
+
+### Broadcast 
+`aliases: broadcast, broadcastmessage, announce`
+
+    broadcast Hello  //서버 전체에 매세지를 보낸다
+
+### ActionBar
+`aliases: sendactionbar, actionbar`
+
+    actionbar Hello  //플레이어에게 액션바 매세지를 보낸다
+    game actionbar Hello //게임에 참여해 있는 모든 플레이어에게 액션바 매세지를 보낸다
+    all actionbar Hello  //서버에 참여해 있는 모든 플레이어에게 액션바 매세지를 보낸다
+
+### Food
+
+    food  //플레이어의 배고픔 수치를 출력한다
+    set food 20  //플레이어의 배고픔을 설정한다
+    add food 1  //플레이어의 배고픔을 증감시킨다
+
+### Health
+
+    health  //플레이어의 체력 수치를 출력한다
+    set health 20  //플레이어의 체력을 설정한다
+    add health 20  //플레이어의 체력을 증감시킨다
+
+### GameMode 
+
+    gamemode  //플레이어의 게임 모드를 출력한다
+    set gamemode  /플레이어의 게임모드를 설정한다 
+
+### Name 
+    
+    player name  //플레이어의 이름을 출력한다
+    set player name testName  //플레이어의 표시이름을 설정한다
+    set name tesetName  //플레이어의 탭 목룍 표시이름을 설정한다
+    game name  //게임의 이름을 출력한다
+    
+### Permission
+
+    permission ( op )  //플레이어가 오피가 있는지 여부를 출력한다
+    permission ( freedyminigamemaker.admin )  
+    /플레이어가 노드 권한을 갖고 있는지 여부를 출력한다
+
+### Title 
+
+    <game 또는 all 또는 player> title ( 0 | 50 | 0 | "제목" | "부제목" )  
+    //플레이어에게 페이드인 0 에, 지속시간 50, 페이드아웃 0으로 제목과 부제목을 보낸다  
+
+### Sound
+
+    <game 또는 all 또는 player> sound ( "minecraft:block.note.snare" | 1 | 1 )
+    //플레이어에게 볼륨 1에 음높이 1로 소리를 재생합니다
+
+    <game 또는 all 또는 player> sound ( "minecraft:block.note.snare" | -1 | 1 )
+    //플레이어에게 위치에 따른 소리의 변화를 없애고 음높이 1로 소리를 재생합니다
+
+### Uuid
+
+    player uuid  //플레이어의 고유한 UUID를 출력합니다
+    get random uuid  //무작위의 UUID를 출력합니다
+    
+### Timings 
+
+    timings print Hello  //다음 명령의 실행 시간을 밀리초로 출력합니다
+
+### MilliSec
+`aliases: millisec, millisecond, milliseconds`
+
+    millisec  //1970 년 1 월 1 일 자정 부터 시작된 밀리초 타이머를 출력합니다
+
+### Random
+
+    random ( 0 | 100 )  //0 부터 100까지의 소수점이 있는 난수를 출력합니다
+
+### Log
+
+    log hello  //콘솔창에 매세지를 보냅니다
+
+### Length
+
+    length Hello  //매세지의 길이를 출력합니다
+
+### Int
+
+    int 3.14  //내림하여 소수점을 없애 출력합니다
+
+### Split
+
+    split ( "1,2,3" | "," | <game 또는 all 또는 player> listName )
+    //첫번째 매세지를 두번째 매세지로 나눠서 리스트에 저장합니다
+
+### Join
+
+    join testGame  //플레이어를 게임에 참여시킵니다
+
+### Left
+
+    left  //플레이어가 플레이어 중인 게임에서 플레이어를 퇴장시킵니다
+
+### Do
+
+    do start  //start 명령번들을 실행합니다
+
+### Refs
+
+    refs ( testGame | bundleName )  
+    //게임의 명령번들을 실행 중인 미니게임으로 실행합니다
+
+### Async
+
+    async print hello  //비동기로 명령을 실행합니다
+    //비동기는 서버의 동작 흐름 외부에서 실행해서 명령 실행 시간이 길면 비동기를 사용합니다
+    //하지만 비동기 실행은 다른 일반 실행과 흐름이 맞지 않아서
+    //데이타를 공유하지 않는 것을 추천합니다
+
+### Delay 
+
+    delay ( 20 ) print hello  //몇틱 후에 다음 구문을 실행 후 실행 코드를 출력합니다 (20틱은 1초)
+
+    async delay ( 20 ) print hello  
+    //몇틱 후에 다음 구문을 비동기로 실행 후 실행 코드를 출력합니다
+
+### CancelTask
+
+    cancel ( 실행코드 )  //실행을 대기 중이던 구문을 취소시킵니다
+
+### Execute
+
+    player execute 명령어  //플레이어가 명령어를 실행하게 합니다
+    execute 명령어  //콘솔에서 명령어를 실행합니다
